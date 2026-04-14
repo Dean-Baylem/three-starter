@@ -24,7 +24,7 @@ export default class Environment {
         }
 
         this.setSunLight();
-        this.setEnvironmentMap();
+        // this.setEnvironmentMap();
     }
 
     setSunLight() {
@@ -65,15 +65,14 @@ export default class Environment {
         this.environmentMap.updateMaterials();
 
         // Debug
-        if(this.debug.active)
-        {
+        if (this.debug.active) {
             this.debugFolder
-                .add(this.environmentMap, 'intensity')
-                .name('envMapIntensity')
+                .add(this.environmentMap, "intensity")
+                .name("envMapIntensity")
                 .min(0)
                 .max(4)
                 .step(0.001)
-                .onChange(this.environmentMap.updateMaterials)
+                .onChange(this.environmentMap.updateMaterials);
         }
     }
 }
